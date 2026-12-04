@@ -7,6 +7,7 @@ class GildedRose {
     private static final String BACKSTAGE_PASS =
             "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    private static final String CONJURED_PREFIX = "Conjured";
 
     Item[] items;
 
@@ -22,6 +23,7 @@ class GildedRose {
     }
 
     private ItemUpdater getUpdater(Item item) {
+        // 1. Objets spéciaux
         switch (item.name) {
             case AGED_BRIE:
                 return new AgedBrieUpdater();
@@ -33,7 +35,15 @@ class GildedRose {
                 return new SulfurasUpdater();
 
             default:
-                return new NormalItemUpdater();
+                break;
         }
+
+        // 2. Objets Conjured
+        if (item.name.startsWith(CONJURED_PREFIX)) {
+            return new ConjuredItemUpdater();
+        }
+
+        // 3. Objets normaux
+        return new NormalItemUpdater();
     }
 }
